@@ -1,0 +1,117 @@
+
+======================================================================
+EXAMPLE A: 3-Mode 2D Gaussian Mixture
+======================================================================
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  scans     restarts      Λ        time(s)    allc(B)  log(Z₁/Z₀)   min(α)     mean(α)    min(αₑ)   mean(αₑ) 
+────────── ────────── ────────── ────────── ────────── ────────── ────────── ────────── ────────── ──────────
+        2          0       1.84   0.000613   1.13e+06     -0.315      0.332      0.832          1          1 
+        4          0       1.48   0.000829   2.26e+06     -0.317      0.053      0.866          1          1 
+        8          0       1.19    0.00126    4.4e+06       1.37      0.658      0.892          1          1 
+       16          0        1.3    0.00302   9.09e+06      0.749      0.622      0.882          1          1 
+       32          4        1.3    0.00564   1.83e+07       1.36      0.777      0.882          1          1 
+       64          6       1.68     0.0121   3.49e+07          1      0.635      0.847          1          1 
+      128         21       1.49     0.0447   7.13e+07       1.07      0.798      0.865          1          1 
+      256         36       1.49     0.0429   1.42e+08       1.02      0.801      0.864          1          1 
+      512         80       1.66      0.106   2.81e+08      0.849      0.664      0.849          1          1 
+ 1.02e+03        184       1.51      0.198    5.7e+08       1.11      0.816      0.863          1          1 
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Global communication barrier Λ = 1.509
+n_tempered_restarts = 184
+n_round_trips       = 178
+Temperature schedule (β values):
+[0.0, 0.0065, 0.0476, 0.0936, 0.1476, 0.2123, 0.2911, 0.3907, 0.511, 0.6475, 0.7999, 1.0]
+Saved: A3_energy_landscape.svg
+Saved: A4_local_barrier.html
+Interpret: integral of λ(β) = Λ (global barrier); area ∝ difficulty
+Saved: A5_index_process.html
+Saved: A6_all_chains_scatter.svg
+Interpret: cold chains = concentrated; hot chains = diffuse; PT bridges them
+Saved: A7_swap_acceptance_barchart.svg
+Red bars = chain pairs with low swap acceptance → energy bottleneck
+
+======================================================================
+EXAMPLE B: Neal's Funnel
+======================================================================
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  scans     restarts      Λ        time(s)    allc(B)  log(Z₁/Z₀)   min(α)     mean(α)    min(αₑ)   mean(αₑ) 
+────────── ────────── ────────── ────────── ────────── ────────── ────────── ────────── ────────── ──────────
+        2          0       2.12   0.000407   7.95e+05       10.1      0.175      0.807          1          1 
+        4          0       1.87   0.000577   1.09e+06       6.63     0.0359       0.83          1          1 
+        8          0       1.83    0.00128   2.17e+06     -0.424      0.133      0.833          1          1 
+       16          1       2.34    0.00221   4.35e+06      0.741      0.481      0.787          1          1 
+       32          2       2.49     0.0375   8.59e+06      0.419      0.624      0.774          1          1 
+       64          5       2.02    0.00973   1.72e+07      0.164      0.627      0.816          1          1 
+      128         15       2.01      0.018   3.41e+07     0.0725      0.704      0.817          1          1 
+      256         32       2.08     0.0561   6.87e+07      0.223      0.772      0.811          1          1 
+      512         72       2.01     0.0786   1.36e+08     0.0605      0.768      0.818          1          1 
+ 1.02e+03        130       1.99      0.166   2.73e+08     0.0672      0.789      0.819          1          1 
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Funnel — Λ = 1.986
+Funnel — restarts = 130
+Saved: B1_funnel_landscape.svg
+Saved: B2_funnel_local_barrier.html
+Saved: B3_funnel_index_process.html
+Saved: B4_funnel_all_chains_v.svg
+
+======================================================================
+EXAMPLE C: 2D Donut / Ring Distribution
+======================================================================
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  scans     restarts      Λ        time(s)    allc(B)  log(Z₁/Z₀)   min(α)     mean(α)    min(αₑ)   mean(αₑ) 
+────────── ────────── ────────── ────────── ────────── ────────── ────────── ────────── ────────── ──────────
+        2          0      0.344   0.000181   4.02e+05       4.34      0.733      0.974          1          1 
+        4          0       1.51   0.000307   7.27e+05       2.56      0.156      0.884          1          1 
+        8          0       1.65   0.000584   1.45e+06       3.13      0.666      0.873          1          1 
+       16          0       1.62    0.00109   2.92e+06       3.47      0.611      0.876          1          1 
+       32          2       1.42    0.00207   5.62e+06       3.37        0.7      0.891          1          1 
+       64         11       1.67    0.00388   1.11e+07       3.52      0.726      0.871          1          1 
+      128         25       1.39    0.00797    2.2e+07       3.48      0.839      0.893          1          1 
+      256         45       1.48     0.0176   4.44e+07       3.38      0.856      0.886          1          1 
+      512         92       1.47     0.0336    8.8e+07       3.46      0.859      0.887          1          1 
+ 1.02e+03        189       1.48     0.0702   1.76e+08       3.39      0.864      0.886          1          1 
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Donut — Λ = 1.476
+Donut — restarts = 189
+Saved: C1_donut_landscape.svg
+Saved: C2_donut_local_barrier.html
+Saved: C3_donut_index_process.html
+Saved: C4_donut_chain_scatter.svg
+
+======================================================================
+SYNTHESIS: Barrier Comparison Across All Three Examples
+======================================================================
+Saved: SYNTHESIS_barrier_comparison.svg
+Interpret:
+  Tall, narrow peak  → abrupt transition (hard energy barriers between modes)
+  Broad, smooth hump → gradual geometry difficulty (funnel, scale mismatch)
+  Area under curve   → Λ;  optimal n_chains ≈ 2Λ
+
+
+======================================================================
+SYNTHESIS: Restart Rates
+======================================================================
+Mixture:     restarts/scan = 0.1797    round_trips = 178  Λ = 1.509
+Funnel:      restarts/scan = 0.127     round_trips = 126  Λ = 1.986
+Donut:       restarts/scan = 0.1846    round_trips = 181  Λ = 1.476
+
+======================================================================
+All output files:
+  A3_energy_landscape.svg         — 3-mode density heatmap
+  A4_local_barrier.html           — A: local communication barrier
+  A5_index_process.html           — A: replica swap path trajectories
+  A6_all_chains_scatter.svg       — A: per-temperature 2D scatter (6 chains)
+  A7_swap_acceptance_barchart.svg — A: per-pair swap acceptance rates
+  B1_funnel_landscape.svg         — B: Neal's funnel density
+  B2_funnel_local_barrier.html    — B: local barrier (geometry hump)
+  B3_funnel_index_process.html    — B: replica paths
+  B4_funnel_all_chains_v.svg      — B: marginal of v across all chains
+  C1_donut_landscape.svg          — C: donut density ring
+  C2_donut_local_barrier.html     — C: local barrier
+  C3_donut_index_process.html     — C: replica paths
+  C4_donut_chain_scatter.svg      — C: ring concentrating with β
+  SYNTHESIS_barrier_comparison.svg — all three barriers side-by-side
+======================================================================
